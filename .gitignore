@@ -1,0 +1,31 @@
+# Entornos y cachés
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datos locales (nunca al repo)
+state.db*
+*.db
+*.db-*
+demo_data/
+browser_profile_*/
+logs/
+exports/
+backups/
+prompts_ia/
+pruebas/
+
+# Builds
+build/
+dist/
+pkg/
+*.exe
+
+# Configuración local
+.env
+settings.json
+
+# Perfiles de navegador del modo demo (los crea Chrome al ejecutar workers)
+demo_data/perfiles/
