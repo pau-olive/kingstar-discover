@@ -126,13 +126,15 @@ Con `KINGSTAR_DEMO=1` la app usa `demo_data/demo.db`, el Chromium de Playwright 
 
 ```bash
 # 1. Crea la BD de demo y ejecuta los workers REALES (descubrimiento + verificación)
-#    contra la Tienda Demo, en headless. Tarda alrededor de 1-2 minutos.
+#    contra la Tienda Demo, en headless. Tarda entre 1 y 4 minutos según la máquina.
 python -m demo.preparar --ejecutar
 
 # 2. Abre la app de escritorio con esos datos
 KINGSTAR_DEMO=1 python main.py
 
 # 3. (Opcional) La API REST con los mismos datos: http://127.0.0.1:7420/docs
+#    Para relanzar workers desde la API, deja la Tienda Demo en marcha en otra terminal.
+python -m demo.tienda_demo
 KINGSTAR_DEMO=1 python api_server.py --port 7420
 ```
 
@@ -159,7 +161,10 @@ API=http://127.0.0.1:7420/api/v1
 curl -s $API/providers
 curl -s $API/providers/6/urls/count
 
-# Relanzar el descubrimiento (Playwright) y seguir el progreso
+# Relanzar el descubrimiento (Playwright) y seguir el progreso.
+# El worker solo arranca en fase "discover": se vuelve a ella con PATCH.
+curl -s -X PATCH $API/providers/6 -H 'content-type: application/json' \
+  -d '{"phase": "discover", "crawl_state_json": "{}"}'
 curl -s -X POST $API/providers/6/workers/discover/start
 curl -s $API/providers/6/workers/status
 
